@@ -1,10 +1,12 @@
-# PoC-R — Initial Proof-of-Concept Scope
+# PoC-R — Possible Initial Proof-of-Concept Scope
 
-## Objective
+**Status:** proposed future experiment. This document does not indicate that a PoC has been implemented, started, or validated.
 
-Build a small local prototype that tests whether a modular system can preserve provenance, retrieve relevant memory, represent simple causal relations, revise hypotheses, and make decisions without requiring an external LLM as its central reasoning engine.
+## Purpose
 
-This is a restricted engineering experiment, not a claim of general intelligence, consciousness, or human-like understanding.
+If and when the research reaches an implementation stage, a small local prototype could test selected mechanisms from the Prisma proposal: provenance-aware memory, simple causal representations, hypothesis revision, and memory-informed decisions without requiring an external LLM as the central reasoning engine.
+
+The prototype is not a prerequisite for describing the research direction in the HDE paper. Its scope should be revised in light of ongoing study and clarified requirements.
 
 ## Constraints
 
