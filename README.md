@@ -1,89 +1,89 @@
 # Prisma
-### An exploratory research direction for alternative cognitive architectures
+### Uma linha de pesquisa exploratória em arquiteturas cognitivas alternativas
 
-**Current status: architectural research and ongoing design exploration. No integrated Prisma implementation or experimental validation is claimed.**
+**Estado atual: pesquisa arquitetural e exploração contínua do projeto. Não se afirma que exista uma implementação integrada do Prisma nem validação experimental.**
 
-Prisma is a research line exploring how an artificial system might organize persistent memory, inference, causal representations, internal-state regulation, decision-making, and action without requiring a large language model (LLM) to act as its central cognitive engine.
+Prisma é uma linha de pesquisa que explora como um sistema artificial poderia organizar memória persistente, inferência, representações causais, regulação de estado interno, tomada de decisão e ação sem exigir que um grande modelo de linguagem (LLM) atue como seu mecanismo cognitivo central.
 
-The practical question behind the project is:
+A pergunta prática por trás do projeto é:
 
-> Can useful cognitive functions be organized into explicit, inspectable subsystems, with language models serving as optional interfaces or specialized tools rather than the system's entire reasoning core?
+> Funções cognitivas úteis podem ser organizadas em subsistemas explícitos e inspecionáveis, deixando os modelos de linguagem como interfaces opcionais ou ferramentas especializadas, em vez de fazer deles todo o núcleo de raciocínio do sistema?
 
-This is an open research question—not an established result.
+Essa é uma questão de pesquisa em aberto — não um resultado estabelecido.
 
-## Why explore this direction?
+## Por que explorar essa direção?
 
-Many agent architectures rely heavily on language models to interpret context, retrieve and summarize information, plan, and select actions. This is useful, but it raises engineering questions about persistent memory, traceable reasoning, causal models, revision of beliefs, operational cost, and dependence on external inference services.
+Muitas arquiteturas de agentes dependem fortemente de modelos de linguagem para interpretar contexto, recuperar e resumir informações, planejar e selecionar ações. Isso é útil, mas levanta questões de engenharia sobre memória persistente, rastreabilidade do raciocínio, modelos causais, revisão de crenças, custo operacional e dependência de serviços externos de inferência.
 
-Prisma explores a different division of responsibilities. Memory, inference, causal representation, internal regulation, and execution should be distinguishable and able to interact through explicit interfaces.
+O Prisma explora uma divisão diferente de responsabilidades. Memória, inferência, representação causal, regulação interna e execução devem ser distinguíveis e capazes de interagir por meio de interfaces explícitas.
 
-The aim is not to reject LLMs. It is to investigate which functions benefit from them, which may be handled by other mechanisms, and how the parts should cooperate.
+O objetivo não é rejeitar os LLMs. É investigar quais funções se beneficiam deles, quais podem ser executadas por outros mecanismos e como esses componentes devem cooperar.
 
-## Proposed architectural direction
+## Direção arquitetural proposta
 
-The current exploration separates these functional responsibilities:
+A exploração atual separa as seguintes responsabilidades funcionais:
 
-- **Cognitive kernel:** active inference, interpretation, abstraction, hypothesis evaluation, and decision processes.
-- **Persistent memory:** knowledge, experiences, temporal trajectories, and provenance.
-- **Causal representations:** candidate causes, effects, mechanisms, and counterfactual assumptions.
-- **Internal-state regulation:** operational state variables that may influence system behavior without implying subjective experience.
-- **Execution:** tools, actions, observations, and outcome records.
-- **Language interface:** communication and linguistic transformation, potentially supported by LLMs but not assumed to be the central cognitive substrate.
+- **Kernel cognitivo:** inferência ativa, interpretação, abstração, avaliação de hipóteses e processos decisórios.
+- **Memória persistente:** conhecimento, experiências, trajetórias temporais e proveniência.
+- **Representações causais:** causas e efeitos candidatos, mecanismos e pressupostos contrafactuais.
+- **Regulação de estado interno:** variáveis de estado operacional que podem influenciar o comportamento do sistema sem implicar experiência subjetiva.
+- **Execução:** ferramentas, ações, observações e registros de resultados.
+- **Interface linguística:** comunicação e transformação linguística, possivelmente apoiadas por LLMs, mas sem pressupor que eles sejam a base cognitiva central.
 
-These are proposed functional boundaries. Their best implementation and interactions remain open questions.
+Essas são fronteiras funcionais propostas. Sua melhor implementação e suas formas de interação continuam sendo questões em aberto.
 
-## Research questions
+## Questões de pesquisa
 
-The project is investigating questions such as:
+O projeto investiga questões como:
 
-- What is the minimum useful representation for persistent, provenance-aware memory?
-- How can a system distinguish missing information, contradiction, uncertainty, and prediction error?
-- How can hypotheses be revised without erasing the evidence and history behind earlier conclusions?
-- What is required for causal reasoning beyond temporal sequence or correlation?
-- How can memory influence a decision without automatically determining it?
-- Which functions can operate without an LLM at the center, and what trade-offs follow?
+- Qual é a representação mínima útil para uma memória persistente com proveniência?
+- Como um sistema pode distinguir informação ausente, contradição, incerteza e erro de predição?
+- Como hipóteses podem ser revisadas sem apagar as evidências e o histórico por trás de conclusões anteriores?
+- O que é necessário para realizar raciocínio causal além de sequência temporal ou correlação?
+- Como a memória pode influenciar uma decisão sem determiná-la automaticamente?
+- Quais funções podem operar sem um LLM no centro, e quais são as consequências dessa escolha?
 
-See [Research Questions](docs/RESEARCH_QUESTIONS.md) for the current list.
+Consulte [Questões de pesquisa](docs/RESEARCH_QUESTIONS.md) para ver a lista atual.
 
-## Relationship to Kairós and the HDE paper
+## Relação com o Kairós e o artigo sobre HDE
 
-Prisma is a separate research line from [Kairós](https://github.com/kairos01-lab/kairos). Kairós contains an existing experimental codebase focused on auditable internal-state control for agents. Its implementation status and limitations should be evaluated on its own evidence; it does not prove that Prisma's proposed architecture works.
+Prisma é uma linha de pesquisa separada do [Kairós](https://github.com/kairos01-lab/kairos). O Kairós possui uma base experimental de código voltada ao controle auditável de estados internos em agentes. Seu estágio de implementação e suas limitações devem ser avaliados com base em suas próprias evidências; ele não comprova que a arquitetura proposta pelo Prisma funcione.
 
-The HDE paper discusses the possibility that efficiency pressures may encourage diversification among AI system architectures. Prisma is mentioned as a prospective research direction related to that broader question. **Prisma is not evidence for HDE, and HDE does not validate Prisma.**
+O artigo sobre HDE discute a possibilidade de que pressões por eficiência estimulem a diversificação entre arquiteturas de sistemas de IA. O Prisma é mencionado como uma possível direção futura de pesquisa relacionada a essa questão mais ampla. **O Prisma não é evidência da HDE, e a HDE não valida o Prisma.**
 
-## Current status: what exists and what does not
+## Estado atual: o que existe e o que ainda não existe
 
-**Available now:** a public architectural proposal, functional boundaries, research questions, a provisional development direction, and explicit limitations.
+**Disponível atualmente:** uma proposta arquitetural pública, fronteiras funcionais, questões de pesquisa, uma direção preliminar de desenvolvimento e limitações explicitadas.
 
-**Not available yet:** a complete Prisma implementation, a validated cognitive kernel, an integrated system, or experimental evidence that the proposed architecture is more capable or efficient than alternatives.
+**Ainda não disponível:** uma implementação completa do Prisma, um kernel cognitivo validado, um sistema integrado ou evidências experimentais de que a arquitetura proposta seja mais capaz ou eficiente que as alternativas.
 
-The [PoC-R document](docs/POC_R.md) describes a possible restricted first prototype. It is a planning document, not a claim that the prototype exists or a prerequisite for publishing this research direction. The architecture may change as investigation continues.
+O documento [PoC-R](docs/POC_R.md) descreve um possível primeiro protótipo restrito. É um documento de planejamento, não uma afirmação de que o protótipo exista nem um pré-requisito para apresentar esta linha de pesquisa. A arquitetura poderá mudar conforme a investigação avance.
 
-## How progress should be evaluated
+## Como o progresso deve ser avaliado
 
-Progress should come from narrow, reproducible tests—not broad claims about intelligence or consciousness. Candidate investigations include typed information ingestion, provenance-preserving memory, explicit handling of contradictory evidence, causal representation under stated assumptions, and evidence-based hypothesis revision.
+O progresso deve vir de testes específicos e reproduzíveis — não de afirmações amplas sobre inteligência ou consciência. Investigações possíveis incluem ingestão tipada de informações, memória que preserve proveniência, tratamento explícito de evidências contraditórias, representação causal sob pressupostos declarados e revisão de hipóteses baseada em evidências.
 
-Future implementations and results should be documented separately from the conceptual proposal. Negative and inconclusive findings are part of the research record.
+Implementações e resultados futuros devem ser documentados separadamente da proposta conceitual. Resultados negativos e inconclusivos também fazem parte do registro de pesquisa.
 
-## Invitation
+## Convite
 
-Researchers and developers interested in cognitive architectures, memory systems, causal inference, agent design, and efficient AI systems are invited to examine the proposal, challenge its assumptions, point to relevant prior work, and suggest falsifiable tests.
+Pesquisadores e desenvolvedores interessados em arquiteturas cognitivas, sistemas de memória, inferência causal, projeto de agentes e sistemas de IA eficientes são convidados a examinar a proposta, questionar seus pressupostos, indicar trabalhos anteriores relevantes e sugerir testes falseáveis.
 
-Critical feedback is welcome. The objective is to discover whether this direction is useful and technically viable—not to defend it regardless of evidence.
+Críticas são bem-vindas. O objetivo é descobrir se essa direção é útil e tecnicamente viável — não defendê-la independentemente das evidências.
 
 ---
 
-*Prisma is an exploratory research project. Proposed capabilities are research goals, not demonstrated functionality.*
+*Prisma é um projeto de pesquisa exploratória. As capacidades propostas são objetivos de pesquisa, não funcionalidades demonstradas.*
 
-## Documentation
+## Documentação
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [Research questions](docs/RESEARCH_QUESTIONS.md)
-- [Related work and research context](docs/RELATED_WORK.md)
-- [PoC-R: possible initial scope](docs/POC_R.md)
-- [Research boundaries and terminology](docs/RESEARCH_BOUNDARIES.md)
-- [Roadmap](docs/ROADMAP.md)
+- [Arquitetura](docs/ARCHITECTURE.md)
+- [Questões de pesquisa](docs/RESEARCH_QUESTIONS.md)
+- [Trabalhos relacionados e contexto de pesquisa](docs/RELATED_WORK.md)
+- [PoC-R: possível escopo inicial](docs/POC_R.md)
+- [Limites de pesquisa e terminologia](docs/RESEARCH_BOUNDARIES.md)
+- [Roteiro](docs/ROADMAP.md)
 
-## License
+## Licença
 
-No license has been selected for Prisma yet. Until a license is added, the repository should be treated as all rights reserved by default. Do not assume that Kairós's license automatically applies to this project.
+Ainda não foi escolhida uma licença para o Prisma. Até que uma licença seja adicionada, o repositório deve ser considerado protegido por todos os direitos autorais, por padrão. Não presuma que a licença do Kairós se aplica automaticamente a este projeto.
