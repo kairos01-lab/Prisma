@@ -40,12 +40,13 @@ Este roteiro é provisório e deve mudar em resposta às evidências obtidas dur
 - [ ] Separar ações propostas de ações executadas.
 - [ ] Registrar e validar resultados observados.
 
-## Etapa 5 — Integração com o Maktub
+## Etapa 5 — Operação local e integração com o Maktub
 
 - [ ] Definir interfaces versionadas com o Maktub.
 - [ ] Conectar apenas os subsistemas necessários a um caso de uso concreto.
-- [ ] Manter a geração de linguagem substituível e fora do kernel central.
-- [ ] Avaliar confiabilidade operacional e consumo de recursos.
+- [ ] Implementar mecanismos próprios de entrada, saída e representação de informações.
+- [ ] Avaliar funcionamento sem rede e sem serviços externos de inferência.
+- [ ] Medir latência, memória, consumo energético e temperatura em hardware-alvo, incluindo celulares.
 
 ## Etapa 6 — Avaliação de pesquisa
 
