@@ -1,49 +1,59 @@
 # Prisma
-### Uma linha de pesquisa exploratória em arquiteturas cognitivas alternativas
+### Uma linha de pesquisa exploratória em arquiteturas cognitivas independentes de LLMs
 
-**Estado atual: pesquisa arquitetural e exploração contínua do projeto. Não se afirma que exista uma implementação integrada do Prisma nem validação experimental.**
+**Estado atual: pesquisa arquitetural e exploração contínua. Não se afirma que exista uma implementação integrada do Prisma nem validação experimental da arquitetura.**
 
-Prisma é uma linha de pesquisa que explora como um sistema artificial poderia organizar memória persistente, inferência, representações causais, regulação de estado interno, tomada de decisão e ação sem exigir que um grande modelo de linguagem (LLM) atue como seu mecanismo cognitivo central.
+Prisma investiga uma arquitetura cognitiva modular, projetada para operar sem depender de grandes modelos de linguagem (LLMs). A direção pretendida é um sistema com processamento próprio, memória persistente, inferência, representações causais, regulação de estado interno, tomada de decisão e execução.
+
+Um requisito central de projeto é a **independência de LLMs**: o funcionamento cognitivo do Prisma não deve exigir a execução local ou remota de um modelo de linguagem. Essa escolha também considera a possibilidade de operação em dispositivos móveis, nos quais latência, consumo de energia, memória disponível e aquecimento são restrições concretas. A viabilidade dessa meta ainda precisa ser demonstrada por implementação e medições.
 
 A pergunta prática por trás do projeto é:
 
-> Funções cognitivas úteis podem ser organizadas em subsistemas explícitos e inspecionáveis, deixando os modelos de linguagem como interfaces opcionais ou ferramentas especializadas, em vez de fazer deles todo o núcleo de raciocínio do sistema?
+> É possível construir um sistema cognitivo modular, inspecionável e útil, capaz de operar localmente sem depender de um LLM como núcleo ou serviço externo de inferência?
 
 Essa é uma questão de pesquisa em aberto — não um resultado estabelecido.
 
 ## Por que explorar essa direção?
 
-Muitas arquiteturas de agentes dependem fortemente de modelos de linguagem para interpretar contexto, recuperar e resumir informações, planejar e selecionar ações. Isso é útil, mas levanta questões de engenharia sobre memória persistente, rastreabilidade do raciocínio, modelos causais, revisão de crenças, custo operacional e dependência de serviços externos de inferência.
+Arquiteturas contemporâneas de agentes frequentemente concentram interpretação, planejamento e seleção de ações em modelos de linguagem de grande porte. Embora essa abordagem seja útil em muitos contextos, ela pode impor custos de execução, latência, consumo energético e dependência de infraestrutura incompatíveis com determinados cenários locais e móveis.
 
-O Prisma explora uma divisão diferente de responsabilidades. Memória, inferência, representação causal, regulação interna e execução devem ser distinguíveis e capazes de interagir por meio de interfaces explícitas.
+O Prisma explora outra direção: distribuir responsabilidades entre componentes explícitos, com representações e contratos de dados próprios. Memória, inferência, causalidade, regulação interna, decisão e execução devem ser distinguíveis, testáveis e capazes de operar sem um LLM.
 
-O objetivo não é rejeitar os LLMs. É investigar quais funções se beneficiam deles, quais podem ser executadas por outros mecanismos e como esses componentes devem cooperar.
+A independência não é tratada como vantagem presumida. Ela é um requisito arquitetural cuja viabilidade, limitações e custos precisam ser medidos.
 
 ## Direção arquitetural proposta
 
 A exploração atual separa as seguintes responsabilidades funcionais:
 
-- **Kernel cognitivo:** inferência ativa, interpretação, abstração, avaliação de hipóteses e processos decisórios.
+- **Kernel cognitivo:** interpretação de representações, inferência, abstração, avaliação de hipóteses, revisão epistêmica e decisão.
 - **Memória persistente:** conhecimento, experiências, trajetórias temporais e proveniência.
-- **Representações causais:** causas e efeitos candidatos, mecanismos e pressupostos contrafactuais.
-- **Regulação de estado interno:** variáveis de estado operacional que podem influenciar o comportamento do sistema sem implicar experiência subjetiva.
-- **Execução:** ferramentas, ações, observações e registros de resultados.
-- **Interface linguística:** comunicação e transformação linguística, possivelmente apoiadas por LLMs, mas sem pressupor que eles sejam a base cognitiva central.
+- **Representações causais:** causas e efeitos candidatos, mecanismos, condições e pressupostos contrafactuais.
+- **Regulação de estado interno:** variáveis operacionais que influenciam o comportamento e a alocação de recursos, sem implicar experiência subjetiva.
+- **Execução:** ações, observações, validações e registros de resultados.
+- **Entrada e saída:** mecanismos próprios para receber informações e apresentar resultados em formatos adequados às tarefas e aos dispositivos.
 
 Essas são fronteiras funcionais propostas. Sua melhor implementação e suas formas de interação continuam sendo questões em aberto.
+
+## Diagrama conceitual
+
+O diagrama apresenta a separação funcional pretendida. Ele não representa módulos já implementados nem comprova que o fluxo completo funcione.
+
+![Diagrama conceitual da arquitetura Prisma](docs/DIAGRAMA_ARQUITETURAL.md)
+
+Consulte [o diagrama e sua descrição](docs/DIAGRAMA_ARQUITETURAL.md).
 
 ## Questões de pesquisa
 
 O projeto investiga questões como:
 
 - Qual é a representação mínima útil para uma memória persistente com proveniência?
-- Como um sistema pode distinguir informação ausente, contradição, incerteza e erro de predição?
-- Como hipóteses podem ser revisadas sem apagar as evidências e o histórico por trás de conclusões anteriores?
+- Como distinguir informação ausente, contradição, incerteza e erro de predição?
+- Como revisar hipóteses sem apagar as evidências e o histórico de conclusões anteriores?
 - O que é necessário para realizar raciocínio causal além de sequência temporal ou correlação?
 - Como a memória pode influenciar uma decisão sem determiná-la automaticamente?
-- Quais funções podem operar sem um LLM no centro, e quais são as consequências dessa escolha?
+- Quais mecanismos permitem realizar essas funções dentro de limites rigorosos de memória, processamento, energia e latência?
 
-Consulte [Questões de pesquisa](docs/RESEARCH_QUESTIONS.md) para ver a lista atual.
+Consulte [Questões de pesquisa](docs/RESEARCH_QUESTIONS.md).
 
 ## Relação com o Kairós e o artigo sobre HDE
 
@@ -61,13 +71,15 @@ O documento [PoC-R](docs/POC_R.md) descreve um possível primeiro protótipo res
 
 ## Como o progresso deve ser avaliado
 
-O progresso deve vir de testes específicos e reproduzíveis — não de afirmações amplas sobre inteligência ou consciência. Investigações possíveis incluem ingestão tipada de informações, memória que preserve proveniência, tratamento explícito de evidências contraditórias, representação causal sob pressupostos declarados e revisão de hipóteses baseada em evidências.
+O progresso deve vir de testes específicos e reproduzíveis — não de afirmações amplas sobre inteligência ou consciência. Investigações possíveis incluem ingestão tipada de informações, memória com proveniência, tratamento explícito de evidências contraditórias, representação causal sob pressupostos declarados, revisão de hipóteses e decisões sob restrições reais de recursos.
+
+A avaliação deverá incluir medições em hardware-alvo, especialmente dispositivos móveis: tempo de resposta, uso de memória, consumo energético, temperatura e comportamento sob operação prolongada. Não se deve presumir eficiência apenas por evitar LLMs; a arquitetura completa também tem custos que precisam ser medidos.
 
 Implementações e resultados futuros devem ser documentados separadamente da proposta conceitual. Resultados negativos e inconclusivos também fazem parte do registro de pesquisa.
 
 ## Convite
 
-Pesquisadores e desenvolvedores interessados em arquiteturas cognitivas, sistemas de memória, inferência causal, projeto de agentes e sistemas de IA eficientes são convidados a examinar a proposta, questionar seus pressupostos, indicar trabalhos anteriores relevantes e sugerir testes falseáveis.
+Pesquisadores e desenvolvedores interessados em arquiteturas cognitivas, sistemas de memória, inferência causal, sistemas locais e computação eficiente são convidados a examinar a proposta, questionar seus pressupostos, indicar trabalhos anteriores relevantes e sugerir testes falseáveis.
 
 Críticas são bem-vindas. O objetivo é descobrir se essa direção é útil e tecnicamente viável — não defendê-la independentemente das evidências.
 
@@ -78,6 +90,7 @@ Críticas são bem-vindas. O objetivo é descobrir se essa direção é útil e 
 ## Documentação
 
 - [Arquitetura](docs/ARCHITECTURE.md)
+- [Diagrama conceitual](docs/DIAGRAMA_ARQUITETURAL.md)
 - [Questões de pesquisa](docs/RESEARCH_QUESTIONS.md)
 - [Trabalhos relacionados e contexto de pesquisa](docs/RELATED_WORK.md)
 - [PoC-R: possível escopo inicial](docs/POC_R.md)
