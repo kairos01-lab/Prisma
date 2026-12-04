@@ -38,7 +38,20 @@ Essas são fronteiras funcionais propostas. Sua melhor implementação e suas fo
 
 O diagrama apresenta a separação funcional pretendida. Ele não representa módulos já implementados nem comprova que o fluxo completo funcione.
 
-![Diagrama conceitual da arquitetura Prisma](docs/DIAGRAMA_ARQUITETURAL.md)
+```mermaid
+flowchart TB
+    ENV["Ambiente e fontes de informação"] --> IO["Entrada e saída<br/>normalização e representação"]
+    IO --> K["KERNEL COGNITIVO<br/>interpretação · inferência · abstração<br/>avaliação · revisão · decisão"]
+    K <--> M["MEMÓRIA PERSISTENTE<br/>episódios · conhecimento<br/>trajetórias · proveniência"]
+    K <--> C["REPRESENTAÇÕES CAUSAIS<br/>mecanismos · condições<br/>efeitos candidatos · contrafactuais"]
+    K <--> R["REGULAÇÃO INTERNA<br/>estado operacional<br/>recursos · estabilidade"]
+    K --> X["EXECUÇÃO<br/>planejamento de ação<br/>autorização · validação"]
+    X --> ENV
+    ENV --> OBS["Observações de resultado"]
+    OBS --> M
+    OBS --> K
+    R -. "restrições de recursos" .-> X
+```
 
 Consulte [o diagrama e sua descrição](docs/DIAGRAMA_ARQUITETURAL.md).
 
