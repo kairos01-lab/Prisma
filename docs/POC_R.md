@@ -4,18 +4,21 @@
 
 ## Propósito
 
-Se e quando a pesquisa chegar à etapa de implementação, um pequeno protótipo local poderá testar mecanismos selecionados da proposta do Prisma: memória com proveniência, representações causais simples, revisão de hipóteses e decisões informadas pela memória, sem exigir um LLM externo como mecanismo central de raciocínio.
+Se e quando a pesquisa chegar à etapa de implementação, um pequeno protótipo local poderá testar mecanismos selecionados da proposta do Prisma: memória com proveniência, representações causais simples, revisão de hipóteses e decisões informadas pela memória.
+
+O protótipo deverá operar sem depender de um LLM. O escopo deverá considerar desde o início execução local, previsibilidade, memória disponível e custo computacional. A viabilidade em celular precisará ser testada em hardware real, não presumida a partir de protótipos de desktop.
 
 O protótipo não é um pré-requisito para apresentar esta linha de pesquisa no artigo sobre HDE. Seu escopo deverá ser revisto à luz dos estudos em andamento e dos requisitos que forem esclarecidos.
 
 ## Restrições
 
-- Prioridade para Python e execução local.
-- Nenhuma API externa de LLM obrigatória.
+- Prioridade para execução local.
+- Nenhuma dependência obrigatória de LLM ou serviço externo de inferência.
 - Módulos pequenos e inspecionáveis.
 - Comportamento determinístico sempre que for viável.
 - Registros explícitos e transformações rastreáveis.
 - Testes reproduzíveis que exponham casos de falha.
+- Medição de latência, memória e consumo de recursos.
 
 ## Capacidades mínimas
 
@@ -38,7 +41,7 @@ Estes são pontos de partida, não nomes finais obrigatórios:
 - inference — regras e avaliação de alternativas;
 - epistemics — incerteza, contradição e revisão de hipóteses;
 - decision — comparação de ações sob restrições;
-- execution — adaptadores de ferramentas e registros de resultados;
+- execution — adaptadores de ações e registros de resultados;
 - tests — testes funcionais, de regressão e adversariais.
 
 ## Testes de aceitação
@@ -51,12 +54,13 @@ O primeiro protótipo deverá passar por testes que demonstrem que:
 4. um contraexemplo altera o estado de uma hipótese sem apagar evidências anteriores;
 5. uma memória recuperada pode influenciar uma decisão sem determiná-la automaticamente;
 6. ações propostas, executadas e validadas podem ser distinguidas;
-7. as mesmas entradas e configurações produzem resultados reproduzíveis nos casos em que se pretende determinismo.
+7. as mesmas entradas e configurações produzem resultados reproduzíveis nos casos em que se pretende determinismo;
+8. o sistema permanece dentro de limites de memória e latência previamente definidos no hardware-alvo.
 
 ## Exclusões explícitas
 
-A primeira PoC não pretende implementar consciência subjetiva ou vida biológica, um mecanismo causal universal, aprendizagem autônoma irrestrita, um modelo completo de personalidade, conversação autônoma em linguagem natural, integração completa com todos os subsistemas do Maktub ou uma alegação de superioridade em benchmarks frente a LLMs.
+A primeira PoC não pretende implementar consciência subjetiva ou vida biológica, um mecanismo causal universal, aprendizagem autônoma irrestrita, um modelo completo de personalidade, conversação irrestrita em linguagem natural, integração completa com todos os subsistemas do Maktub ou uma alegação de superioridade em benchmarks frente a outras arquiteturas.
 
 ## Avaliação
 
-Relate falhas tanto quanto sucessos. Separe correção funcional, medições de execução e consumo de recursos, e qualidade comportamental. Não generalize uma pequena demonstração para afirmações amplas sobre cognição ou eficiência.
+Relate falhas tanto quanto sucessos. Separe correção funcional, medições de execução e consumo de recursos, e qualidade comportamental. Meça o comportamento em hardware-alvo, incluindo dispositivos móveis quando fizerem parte do escopo. Não generalize uma pequena demonstração para afirmações amplas sobre cognição ou eficiência.
