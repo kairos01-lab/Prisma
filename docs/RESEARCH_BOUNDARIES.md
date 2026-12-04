@@ -1,37 +1,37 @@
-# Research Boundaries and Terminology
+# Limites de pesquisa e terminologia
 
-## What Prisma is
+## O que é o Prisma
 
-Prisma is an exploratory architecture and implementation project. Its current status is design and scope definition. The repository does not yet establish that the proposed cognitive kernel works.
+Prisma é um projeto exploratório de arquitetura e implementação. Seu estado atual é de definição de projeto e escopo. O repositório ainda não demonstra que o kernel cognitivo proposto funciona.
 
-## What Prisma is not claiming
+## O que o Prisma não afirma
 
-Prisma does not currently claim artificial consciousness or subjective experience, equivalence to human cognition, general intelligence, causal understanding in the broad human sense, proven efficiency advantages over large language models, or experimental validation of the complete architecture.
+Atualmente, o Prisma não afirma possuir consciência artificial ou experiência subjetiva, equivalência à cognição humana, inteligência geral, compreensão causal no sentido humano amplo, vantagens de eficiência comprovadas em relação a grandes modelos de linguagem ou validação experimental da arquitetura completa.
 
-## Design hypotheses versus results
+## Hipóteses de projeto versus resultados
 
-Use the following distinctions in documentation and discussion:
+Use as seguintes distinções na documentação e nas discussões:
 
-- **Proposal:** an architectural idea not yet implemented.
-- **Implementation:** code exists, but may not yet be validated.
-- **Test result:** an outcome observed under a specified test setup.
-- **Evidence:** results with enough method and context to support a bounded claim.
-- **Hypothesis:** a claim that remains open to testing and possible rejection.
+- **Proposta:** ideia arquitetural ainda não implementada.
+- **Implementação:** existe código, mas ele pode ainda não ter sido validado.
+- **Resultado de teste:** resultado observado sob uma configuração de teste especificada.
+- **Evidência:** resultados com método e contexto suficientes para sustentar uma afirmação delimitada.
+- **Hipótese:** afirmação que permanece aberta a testes e à possibilidade de ser rejeitada.
 
-A passing unit test supports only the behavior it actually tests.
+Um teste unitário aprovado sustenta apenas o comportamento que ele efetivamente testa.
 
-## Relationship to Kairós
+## Relação com o Kairós
 
-Kairós and Prisma are related but distinct projects. Kairós explores auditable internal-state regulation and agent-control mechanisms. Prisma explores a broader cognitive architecture. Neither project's results automatically validate the other.
+Kairós e Prisma são projetos relacionados, mas distintos. O Kairós explora mecanismos auditáveis de regulação de estado interno e controle de agentes. O Prisma explora uma arquitetura cognitiva mais ampla. Os resultados de um projeto não validam automaticamente o outro.
 
-## Theories and external frameworks
+## Teorias e modelos externos
 
-TCI, ABS, and other theoretical frameworks may be considered as analytical tools or sources of testable questions. Prisma's functional architecture must not be shaped merely to confirm any such framework. Requirements, implementation evidence, and reproducible tests take priority.
+TCI, ABS e outros modelos teóricos podem ser considerados ferramentas analíticas ou fontes de perguntas testáveis. A arquitetura funcional do Prisma não deve ser moldada apenas para confirmar qualquer um desses modelos. Requisitos, evidências de implementação e testes reproduzíveis têm prioridade.
 
-## Terminology cautions
+## Cuidados com a terminologia
 
-- **Internal state** refers to represented operational variables; it does not imply subjective feeling.
-- **Memory** refers to stored and retrieved information; retrieval does not imply preference compliance.
-- **Causal relation** requires an explicit causal interpretation and assumptions; sequence or correlation alone is insufficient.
-- **Inference** refers to implemented procedures and representations; it should not be used as an unsupported synonym for human reasoning.
-- **Autonomy** should be qualified by the actual scope of independent operation, tools, constraints, and oversight.
+- **Estado interno** refere-se a variáveis operacionais representadas; não implica sentimento subjetivo.
+- **Memória** refere-se a informações armazenadas e recuperadas; a recuperação não implica obediência a preferências.
+- **Relação causal** exige uma interpretação causal explícita e pressupostos; sequência ou correlação, isoladamente, não são suficientes.
+- **Inferência** refere-se a procedimentos e representações implementados; não deve ser usada como sinônimo não fundamentado de raciocínio humano.
+- **Autonomia** deve ser qualificada pelo escopo real de operação independente, pelas ferramentas, restrições e formas de supervisão.
