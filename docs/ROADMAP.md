@@ -1,57 +1,57 @@
-# Roadmap
+# Roteiro de desenvolvimento
 
-This roadmap is provisional and should change in response to implementation evidence.
+Este roteiro é provisório e deve mudar em resposta às evidências obtidas durante a implementação.
 
-## Stage 0 — Architecture baseline
+## Etapa 0 — Base arquitetural
 
-- [x] Create a separate public repository for Prisma.
-- [x] Define the project's scope and current status.
-- [x] Separate Prisma's goals from Kairós and from external theoretical validation.
-- [ ] Review the initial architecture and terminology.
-- [ ] Decide licensing before accepting contributions or distributing code.
+- [x] Criar um repositório público separado para o Prisma.
+- [x] Definir o escopo e o estado atual do projeto.
+- [x] Separar os objetivos do Prisma dos objetivos do Kairós e de validações teóricas externas.
+- [ ] Revisar a arquitetura inicial e a terminologia.
+- [ ] Decidir a licença antes de aceitar contribuições ou distribuir código.
 
-## Stage 1 — Data foundations
+## Etapa 1 — Fundamentos de dados
 
-- [ ] Define typed schemas and stable identifiers.
-- [ ] Define provenance and timestamp conventions.
-- [ ] Implement local persistence.
-- [ ] Add schema validation and migration strategy.
-- [ ] Test malformed, incomplete, and conflicting records.
+- [ ] Definir schemas tipados e identificadores estáveis.
+- [ ] Definir convenções de proveniência e registro temporal.
+- [ ] Implementar persistência local.
+- [ ] Adicionar validação de schemas e estratégia de migração.
+- [ ] Testar registros malformados, incompletos e conflitantes.
 
-## Stage 2 — Memory and graph views
+## Etapa 2 — Memória e visões de grafo
 
-- [ ] Implement basic retrieval.
-- [ ] Add knowledge and temporal relations.
-- [ ] Add a restricted causal representation.
-- [ ] Add execution history records.
-- [ ] Test that relation types are not silently conflated.
+- [ ] Implementar recuperação básica.
+- [ ] Adicionar relações de conhecimento e temporais.
+- [ ] Adicionar uma representação causal restrita.
+- [ ] Adicionar registros do histórico de execução.
+- [ ] Testar se os tipos de relação permanecem distintos.
 
-## Stage 3 — Epistemic revision
+## Etapa 3 — Revisão epistêmica
 
-- [ ] Represent unknowns, contradictions, uncertainty, and prediction errors separately.
-- [ ] Implement versioned hypotheses.
-- [ ] Preserve evidence and revision history.
-- [ ] Test counterexamples and re-evaluation.
+- [ ] Representar separadamente desconhecimento, contradições, incertezas e erros de predição.
+- [ ] Implementar hipóteses versionadas.
+- [ ] Preservar evidências e histórico de revisões.
+- [ ] Testar contraexemplos e reavaliações.
 
-## Stage 4 — Decision and action loop
+## Etapa 4 — Ciclo de decisão e ação
 
-- [ ] Implement constrained candidate comparison.
-- [ ] Test memory-informed but non-deterministic-by-memory decisions.
-- [ ] Separate proposed actions from executed actions.
-- [ ] Record and validate observed outcomes.
+- [ ] Implementar comparação de alternativas sob restrições.
+- [ ] Testar decisões influenciadas pela memória, mas não determinadas por ela.
+- [ ] Separar ações propostas de ações executadas.
+- [ ] Registrar e validar resultados observados.
 
-## Stage 5 — Maktub integration
+## Etapa 5 — Integração com o Maktub
 
-- [ ] Define versioned interfaces with Maktub.
-- [ ] Connect only the subsystems required by a concrete use case.
-- [ ] Keep language generation replaceable and outside the central kernel.
-- [ ] Evaluate operational reliability and resource use.
+- [ ] Definir interfaces versionadas com o Maktub.
+- [ ] Conectar apenas os subsistemas necessários a um caso de uso concreto.
+- [ ] Manter a geração de linguagem substituível e fora do kernel central.
+- [ ] Avaliar confiabilidade operacional e consumo de recursos.
 
-## Stage 6 — Research evaluation
+## Etapa 6 — Avaliação de pesquisa
 
-- [ ] Publish reproducible test cases and limitations.
-- [ ] Compare against simple baselines.
-- [ ] Measure runtime and resource costs under controlled conditions.
-- [ ] Invite independent review and adversarial testing.
+- [ ] Publicar casos de teste reproduzíveis e limitações.
+- [ ] Comparar com linhas de base simples.
+- [ ] Medir tempo de execução e custos de recursos em condições controladas.
+- [ ] Convidar avaliações independentes e testes adversariais.
 
-No stage should be marked complete solely because its documentation exists. Completion requires implementation and evidence appropriate to that stage.
+Nenhuma etapa deve ser marcada como concluída apenas porque sua documentação existe. A conclusão exige implementação e evidências adequadas àquela etapa.
