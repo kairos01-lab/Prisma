@@ -1,67 +1,83 @@
-# Prisma — Proposed Architecture
+# Prisma — Arquitetura proposta
 
-## 1. Purpose
+## 1. Propósito
 
-Prisma investigates a modular cognitive architecture for an autonomous information-processing system. Its immediate purpose is practical: support the development of Maktub through explicit mechanisms for interpretation, memory, causal reasoning, learning, decision-making, and action.
+O Prisma investiga uma arquitetura cognitiva modular para um sistema autônomo de processamento de informações. Seu propósito imediato é prático: apoiar o desenvolvimento do Maktub por meio de mecanismos explícitos de interpretação, memória, raciocínio causal, aprendizagem, tomada de decisão e ação.
 
-Prisma is not being designed to prove TCI, ABS, or any other theoretical framework. Those frameworks may inform questions or experiments when relevant, but functional requirements and reproducible evidence govern architecture decisions.
+O Prisma não está sendo projetado para provar a TCI, a ABS ou qualquer outro modelo teórico. Esses modelos podem contribuir para perguntas ou experimentos quando forem pertinentes, mas os requisitos funcionais e as evidências reproduzíveis devem orientar as decisões arquiteturais.
 
-## 2. Functional subsystems
+## 2. Subsistemas funcionais
 
-### Cognitive kernel
-The kernel is the active inference and control component. Its responsibilities may include interpreting structured inputs, constructing and comparing candidate explanations, identifying relevant knowledge and causal relations, detecting uncertainty and contradictions, evaluating alternatives under explicit constraints, and revising hypotheses with traceable reasons.
+### Kernel cognitivo
 
-The kernel should not assume that fluent language generation is equivalent to reasoning. An LLM may be an optional interface or bounded helper, but the architecture should not require one as its central reasoning engine.
+O kernel é o componente de inferência ativa e controle. Suas responsabilidades podem incluir interpretar entradas estruturadas, construir e comparar explicações candidatas, identificar conhecimentos e relações causais relevantes, detectar incertezas e contradições, avaliar alternativas sob restrições explícitas e revisar hipóteses com justificativas rastreáveis.
 
-### Memory
-Memory persists information and makes it retrievable. It should preserve stable identifiers, source and provenance, observation and recording times where available, justified confidence or epistemic status, and links to related entities, events, hypotheses, decisions, and outcomes.
+O kernel não deve pressupor que a geração de linguagem fluente seja equivalente a raciocínio. Um LLM pode ser uma interface opcional ou um auxiliar de escopo limitado, mas a arquitetura não deve exigir que ele seja seu mecanismo central de raciocínio.
 
-Retrieval is not obedience. A remembered preference or prior decision is evidence to consider, not an instruction that automatically determines the next action.
+### Memória
 
-### Internal-state regulation
-This subsystem represents operational variables relevant to regulation and resource management. Kairós contains prior work in this area. Prisma may connect to it through a documented interface, but must not silently conflate a simulated internal state with biological feeling or subjective consciousness.
+A memória persiste informações e permite recuperá-las. Deve preservar identificadores estáveis, fonte e proveniência, horários de observação e registro quando disponíveis, nível de confiança ou estado epistêmico justificado e ligações com entidades, eventos, hipóteses, decisões e resultados relacionados.
 
-### Execution
-Execution handles tool calls and external actions. It records the proposed action, constraints, authorization, result, and validation status. The cognitive kernel should distinguish an intended action from an action actually completed.
+Recuperar uma lembrança não significa obedecê-la. Uma preferência lembrada ou uma decisão anterior é uma evidência a considerar, não uma instrução que determina automaticamente a próxima ação.
 
-### Language interface
-The language interface translates between human-readable communication and internal representations. It is not assumed to be the source of identity, memory, or causal reasoning.
+### Regulação de estado interno
 
-## 3. Shared identifiers, separate graph views
+Este subsistema representa variáveis operacionais relevantes para regulação e gerenciamento de recursos. O Kairós contém trabalhos anteriores nessa área. O Prisma poderá se conectar a ele por meio de uma interface documentada, mas não deve confundir silenciosamente um estado interno simulado com sentimento biológico ou consciência subjetiva.
 
-The initial design considers four logically distinct graph views: a knowledge graph (entities, concepts, properties, semantic relations); a causal graph (candidate causes, effects, mechanisms, conditions, counterfactual dependencies); a temporal graph (events, ordering, persistence, change); and an execution graph (decisions, actions, observations, outcomes, validations).
+### Execução
 
-These views need not be separate databases. They should share identifiers and provenance conventions while preserving different relation semantics.
+A execução gerencia chamadas de ferramentas e ações externas. Ela registra a ação proposta, suas restrições, autorização, resultado e estado de validação. O kernel cognitivo deve distinguir uma ação pretendida de uma ação efetivamente concluída.
 
-A temporal edge does not automatically imply a causal edge. A semantic relation does not automatically imply a mechanism. Execution records should not be mistaken for proof that an intended outcome was caused by an action.
+### Interface linguística
 
-## 4. Epistemic distinctions
+A interface linguística traduz a comunicação legível por humanos para representações internas e vice-versa. Não se pressupõe que ela seja a origem da identidade, da memória ou do raciocínio causal.
 
-The system should not collapse the following into one generic notion of error:
+## 3. Identificadores compartilhados e visões de grafo separadas
 
-- **Unknown:** available evidence does not establish a value or relation.
-- **Contradiction:** two or more records make incompatible claims under stated conditions.
-- **Prediction error:** an observed result differs from a prior prediction.
-- **Uncertainty:** evidence supports multiple possibilities or has limited reliability.
+O projeto inicial considera quatro visões de grafo logicamente distintas:
 
-Each condition requires different handling. Unknown information may call for retrieval or a question; contradiction may call for source comparison; prediction error may call for model revision.
+- **Grafo de conhecimento:** entidades, conceitos, propriedades e relações semânticas.
+- **Grafo causal:** causas e efeitos candidatos, mecanismos, condições e dependências contrafactuais.
+- **Grafo temporal:** eventos, ordenação, persistência e mudanças.
+- **Grafo de execução:** decisões, ações, observações, resultados e validações.
 
-## 5. Causal reasoning discipline
+Essas visões não precisam estar em bancos de dados separados. Elas devem compartilhar convenções de identificadores e proveniência, preservando ao mesmo tempo a semântica própria de cada relação.
 
-Causal claims require more than temporal precedence or correlation. Representations should identify the type and conditions of a proposed relation where possible: necessary cause, sufficient cause, contributory cause, probabilistic causal influence, or correlation without established causal status.
+Uma aresta temporal não implica automaticamente uma aresta causal. Uma relação semântica não implica automaticamente um mecanismo. Registros de execução não devem ser confundidos com prova de que um resultado pretendido foi causado por uma ação.
 
-Counterfactual evaluation requires an explicit causal model and stated assumptions. Removing a node from a graph is not, by itself, a valid counterfactual analysis.
+## 4. Distinções epistêmicas
 
-## 6. Hypothesis revision
+O sistema não deve reduzir as condições abaixo a uma noção genérica de erro:
 
-A hypothesis may be strengthened, weakened, qualified, superseded, or left unresolved. Revision must not erase the original evidence or rewrite the historical record.
+- **Desconhecido:** as evidências disponíveis não estabelecem um valor ou uma relação.
+- **Contradição:** dois ou mais registros apresentam afirmações incompatíveis sob condições declaradas.
+- **Erro de predição:** um resultado observado difere de uma previsão anterior.
+- **Incerteza:** as evidências sustentam múltiplas possibilidades ou têm confiabilidade limitada.
 
-A revision record should include the hypothesis identifier and prior status; new evidence or counterexample; the reasoning or rule that motivated revision; the new status and applicable conditions; and timestamp and provenance.
+Cada condição exige um tratamento diferente. Uma informação desconhecida pode exigir recuperação de dados ou uma pergunta; uma contradição pode exigir comparação de fontes; um erro de predição pode exigir revisão do modelo.
 
-Historical conclusions remain inspectable even when no longer accepted.
+## 5. Disciplina no raciocínio causal
 
-## 7. Interfaces and modularity
+Afirmações causais exigem mais do que precedência temporal ou correlação. Sempre que possível, as representações devem identificar o tipo e as condições de uma relação proposta: causa necessária, causa suficiente, causa contributiva, influência causal probabilística ou correlação sem causalidade estabelecida.
 
-Subsystems should communicate through explicit, versioned data contracts. Initial interfaces should favor typed records over unstructured prompt text. External services, including LLMs, should be optional dependencies unless a specific experiment demonstrates that a dependency is necessary.
+A avaliação contrafactual exige um modelo causal explícito e pressupostos declarados. Remover um nó de um grafo não constitui, por si só, uma análise contrafactual válida.
 
-The architecture is provisional. Interfaces should be revised when implementation and testing expose better boundaries.
+## 6. Revisão de hipóteses
+
+Uma hipótese pode ser fortalecida, enfraquecida, qualificada, substituída ou permanecer sem resolução. A revisão não deve apagar as evidências originais nem reescrever o registro histórico.
+
+Um registro de revisão deve incluir:
+
+- identificador e estado anterior da hipótese;
+- novas evidências ou contraexemplos;
+- raciocínio ou regra que motivou a revisão;
+- novo estado e condições aplicáveis;
+- data, horário e proveniência.
+
+Conclusões históricas devem continuar inspecionáveis, mesmo quando deixam de ser aceitas.
+
+## 7. Interfaces e modularidade
+
+Os subsistemas devem se comunicar por contratos de dados explícitos e versionados. As interfaces iniciais devem priorizar registros tipados em vez de texto não estruturado em prompts. Serviços externos, incluindo LLMs, devem ser dependências opcionais, a menos que um experimento específico demonstre que determinada dependência é necessária.
+
+A arquitetura é provisória. As interfaces devem ser revistas quando a implementação e os testes revelarem fronteiras melhores.
