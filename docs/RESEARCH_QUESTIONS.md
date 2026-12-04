@@ -38,12 +38,13 @@ O Prisma está sendo desenvolvido como uma linha de pesquisa em aberto. As pergu
 - Como a regulação deve influenciar a inferência e a ação sem ocultar ou distorcer evidências?
 - Como os resultados das ações podem retornar à memória e aos modelos preservando um histórico confiável de eventos?
 
-## 6. Eficiência e dependência de modelos de linguagem
+## 6. Independência de LLMs e eficiência local
 
-- Quais tarefas realmente exigem um grande modelo de linguagem, e quais podem ser executadas por componentes especializados?
-- Quais são os custos operacionais totais de projetos alternativos, incluindo memória, recuperação, orquestração, latência e manutenção?
-- Projetos modulares podem reduzir a dependência de serviços externos de inferência sem sacrificar capacidades úteis?
-- Em quais cargas de trabalho essa troca seria vantajosa?
+- Quais mecanismos próprios são necessários para que o kernel execute interpretação, inferência, revisão e decisão sem depender de LLMs?
+- Quais representações e algoritmos oferecem o melhor equilíbrio entre capacidade, previsibilidade e custo computacional?
+- Como limitar memória residente, latência, consumo energético e aquecimento em dispositivos móveis?
+- Como o sistema deve se comportar quando recursos computacionais estiverem escassos ou degradados?
+- Quais capacidades ficam limitadas ou indisponíveis ao adotar uma arquitetura independente de LLMs?
 
 ## 7. Falseabilidade e avaliação
 
@@ -53,7 +54,8 @@ Trabalhos futuros devem definir tarefas específicas, linhas de base, métricas 
 - revisão de hipóteses com e sem preservação histórica;
 - decisões diante de memórias conflitantes ou restrições alteradas;
 - previsões causais comparadas a linhas de base não causais;
-- custos e latência em cargas de trabalho equivalentes.
+- latência, memória, energia e temperatura em cargas de trabalho equivalentes;
+- operação local com e sem conexão de rede, quando aplicável.
 
 Um resultado em uma tarefa não deve ser generalizado para toda a arquitetura. Resultados negativos e inconclusivos também são relevantes e devem ser relatados.
 
