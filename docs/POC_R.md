@@ -1,62 +1,62 @@
-# PoC-R — Possible Initial Proof-of-Concept Scope
+# PoC-R — Possível escopo inicial de prova de conceito
 
-**Status:** proposed future experiment. This document does not indicate that a PoC has been implemented, started, or validated.
+**Estado:** experimento futuro proposto. Este documento não indica que uma PoC tenha sido implementada, iniciada ou validada.
 
-## Purpose
+## Propósito
 
-If and when the research reaches an implementation stage, a small local prototype could test selected mechanisms from the Prisma proposal: provenance-aware memory, simple causal representations, hypothesis revision, and memory-informed decisions without requiring an external LLM as the central reasoning engine.
+Se e quando a pesquisa chegar à etapa de implementação, um pequeno protótipo local poderá testar mecanismos selecionados da proposta do Prisma: memória com proveniência, representações causais simples, revisão de hipóteses e decisões informadas pela memória, sem exigir um LLM externo como mecanismo central de raciocínio.
 
-The prototype is not a prerequisite for describing the research direction in the HDE paper. Its scope should be revised in light of ongoing study and clarified requirements.
+O protótipo não é um pré-requisito para apresentar esta linha de pesquisa no artigo sobre HDE. Seu escopo deverá ser revisto à luz dos estudos em andamento e dos requisitos que forem esclarecidos.
 
-## Constraints
+## Restrições
 
-- Python-first and locally executable.
-- No required external LLM API.
-- Small, inspectable modules.
-- Deterministic behavior wherever practical.
-- Explicit records and traceable transformations.
-- Reproducible tests that expose failure cases.
+- Prioridade para Python e execução local.
+- Nenhuma API externa de LLM obrigatória.
+- Módulos pequenos e inspecionáveis.
+- Comportamento determinístico sempre que for viável.
+- Registros explícitos e transformações rastreáveis.
+- Testes reproduzíveis que exponham casos de falha.
 
-## Minimum capabilities
+## Capacidades mínimas
 
-1. **Typed ingestion:** accept typed records, validate required fields, assign stable identifiers, and preserve source provenance.
-2. **Persistent memory:** store and retrieve entities, observations, events, hypotheses, decisions, and outcomes. Retrieval returns evidence and metadata rather than silently converting a record into an instruction.
-3. **Relationship representation:** represent semantic, temporal, causal, and execution relations with distinct relation types. Reject or flag invalid relation types and missing references.
-4. **Epistemic status:** represent unknown/not established, supported, contradicted, prediction error observed, and superseded or unresolved. Do not use one status as a substitute for all the others.
-5. **Causal evaluation:** support a deliberately small causal model with explicit assumptions. Tests should demonstrate that temporal order alone is insufficient to assert causation. Counterfactual operations must state the model and intervention assumptions they use.
-6. **Hypothesis revision:** accept new evidence, update a hypothesis status, and preserve the previous hypothesis version and evidence trail.
-7. **Memory-informed decision:** compare at least two candidate actions using current constraints and retrieved context. A remembered preference may influence evaluation but must not automatically force the selected action.
-8. **Execution trace:** record proposed actions separately from completed actions and observed outcomes. A successful function return is not proof of a real-world outcome unless that outcome is independently observed.
+1. **Ingestão tipada:** aceitar registros tipados, validar campos obrigatórios, atribuir identificadores estáveis e preservar a proveniência das fontes.
+2. **Memória persistente:** armazenar e recuperar entidades, observações, eventos, hipóteses, decisões e resultados. A recuperação deve retornar evidências e metadados, sem converter silenciosamente um registro em instrução.
+3. **Representação de relações:** representar relações semânticas, temporais, causais e de execução com tipos distintos. Rejeitar ou sinalizar tipos de relação inválidos e referências ausentes.
+4. **Estado epistêmico:** representar desconhecido/não estabelecido, sustentado por evidências, contradito, erro de predição observado e substituído ou não resolvido. Um estado não deve ser usado como substituto de todos os outros.
+5. **Avaliação causal:** oferecer suporte a um modelo causal deliberadamente pequeno, com pressupostos explícitos. Os testes devem demonstrar que a ordem temporal, por si só, não é suficiente para afirmar causalidade. Operações contrafactuais devem declarar o modelo e os pressupostos de intervenção utilizados.
+6. **Revisão de hipóteses:** aceitar novas evidências, atualizar o estado de uma hipótese e preservar a versão anterior e seu histórico de evidências.
+7. **Decisão informada pela memória:** comparar pelo menos duas ações candidatas usando restrições atuais e contexto recuperado. Uma preferência lembrada pode influenciar a avaliação, mas não deve forçar automaticamente a ação selecionada.
+8. **Rastro de execução:** registrar ações propostas separadamente de ações concluídas e resultados observados. O retorno bem-sucedido de uma função não comprova um resultado no mundo real, a menos que esse resultado seja observado de forma independente.
 
-## Suggested module boundaries
+## Limites de módulos sugeridos
 
-These are starting points, not mandatory final names:
+Estes são pontos de partida, não nomes finais obrigatórios:
 
-- schemas — typed records and validation;
-- memory — persistence and retrieval;
-- graphs — knowledge, causal, temporal, and execution relations;
-- inference — rules and candidate evaluation;
-- epistemics — uncertainty, contradiction, and hypothesis revision;
-- decision — constrained action comparison;
-- execution — tool adapters and outcome records;
-- tests — functional, regression, and adversarial tests.
+- schemas — registros tipados e validação;
+- memory — persistência e recuperação;
+- graphs — relações de conhecimento, causais, temporais e de execução;
+- inference — regras e avaliação de alternativas;
+- epistemics — incerteza, contradição e revisão de hipóteses;
+- decision — comparação de ações sob restrições;
+- execution — adaptadores de ferramentas e registros de resultados;
+- tests — testes funcionais, de regressão e adversariais.
 
-## Acceptance tests
+## Testes de aceitação
 
-The first prototype should pass tests showing that:
+O primeiro protótipo deverá passar por testes que demonstrem que:
 
-1. an unknown value remains unknown rather than being fabricated;
-2. conflicting claims remain visible with their sources;
-3. temporal precedence does not automatically create a causal edge;
-4. a counterexample changes a hypothesis status without deleting prior evidence;
-5. retrieved memory can influence a decision without determining it automatically;
-6. proposed, executed, and validated actions are distinguishable;
-7. the same inputs and configuration produce reproducible outputs where determinism is intended.
+1. um valor desconhecido permanece desconhecido, em vez de ser inventado;
+2. afirmações conflitantes permanecem visíveis junto de suas fontes;
+3. precedência temporal não cria automaticamente uma relação causal;
+4. um contraexemplo altera o estado de uma hipótese sem apagar evidências anteriores;
+5. uma memória recuperada pode influenciar uma decisão sem determiná-la automaticamente;
+6. ações propostas, executadas e validadas podem ser distinguidas;
+7. as mesmas entradas e configurações produzem resultados reproduzíveis nos casos em que se pretende determinismo.
 
-## Explicit exclusions
+## Exclusões explícitas
 
-The first PoC does not attempt to implement subjective consciousness or biological life, a universal causal engine, unrestricted autonomous learning, a complete personality model, autonomous natural-language conversation, full integration with every Maktub subsystem, or a benchmark claim of superiority over LLMs.
+A primeira PoC não pretende implementar consciência subjetiva ou vida biológica, um mecanismo causal universal, aprendizagem autônoma irrestrita, um modelo completo de personalidade, conversação autônoma em linguagem natural, integração completa com todos os subsistemas do Maktub ou uma alegação de superioridade em benchmarks frente a LLMs.
 
-## Evaluation
+## Avaliação
 
-Report failures as well as successes. Separate functional correctness, runtime/resource measurements, and behavioral quality. Do not generalize from a small demonstration to broad claims about cognition or efficiency.
+Relate falhas tanto quanto sucessos. Separe correção funcional, medições de execução e consumo de recursos, e qualidade comportamental. Não generalize uma pequena demonstração para afirmações amplas sobre cognição ou eficiência.
