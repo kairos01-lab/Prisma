@@ -1,83 +1,88 @@
 # Prisma
+### An exploratory research direction for alternative cognitive architectures
 
-**Prisma** is an exploratory cognitive architecture project focused on building systems that can interpret information, maintain persistent memory, reason about relationships and causes, revise hypotheses, make context-sensitive decisions, and evaluate the consequences of actions.
+**Current status: architectural research and ongoing design exploration. No integrated Prisma implementation or experimental validation is claimed.**
 
-The project is being developed in parallel with **Kairós**, but it has a distinct purpose and repository. Prisma is intended to investigate a path toward greater cognitive and operational independence from externally hosted large language models (LLMs). This is a research direction, not an established result.
+Prisma is a research line exploring how an artificial system might organize persistent memory, inference, causal representations, internal-state regulation, decision-making, and action without requiring a large language model (LLM) to act as its central cognitive engine.
 
-## Current status
+The practical question behind the project is:
 
-**Status: architectural design and scope definition.**
+> Can useful cognitive functions be organized into explicit, inspectable subsystems, with language models serving as optional interfaces or specialized tools rather than the system's entire reasoning core?
 
-This repository currently contains the initial architecture and proof-of-concept plan. It does not yet contain a working cognitive kernel. Proposed capabilities, performance, efficiency, and feasibility have not been experimentally established.
+This is an open research question—not an established result.
 
-The first implementation target is a small, locally executable proof of concept (PoC-R), designed to test a limited set of functional requirements before expanding the system.
+## Why explore this direction?
 
-## Design objective
+Many agent architectures rely heavily on language models to interpret context, retrieve and summarize information, plan, and select actions. This is useful, but it raises engineering questions about persistent memory, traceable reasoning, causal models, revision of beliefs, operational cost, and dependence on external inference services.
 
-Prisma is intended to support a system that can:
+Prisma explores a different division of responsibilities. Memory, inference, causal representation, internal regulation, and execution should be distinguishable and able to interact through explicit interfaces.
 
-1. Interpret typed information without making an LLM its central reasoning engine.
-2. Store and retrieve experiences, knowledge, and operational history.
-3. Represent semantic, temporal, and causal relationships.
-4. Identify missing information, conflicting evidence, and failed predictions as distinct conditions.
-5. Revise hypotheses while preserving the evidence and history that led to earlier conclusions.
-6. Compare possible actions using context, memory, constraints, and internal state.
-7. Execute actions through external tools and evaluate their outcomes.
-8. Maintain operational continuity across interactions.
+The aim is not to reject LLMs. It is to investigate which functions benefit from them, which may be handled by other mechanisms, and how the parts should cooperate.
 
-These are research objectives, not claims that the current repository already implements them.
+## Proposed architectural direction
 
-## Proposed functional architecture
+The current exploration separates these functional responsibilities:
 
-The initial design separates responsibilities into interacting subsystems:
+- **Cognitive kernel:** active inference, interpretation, abstraction, hypothesis evaluation, and decision processes.
+- **Persistent memory:** knowledge, experiences, temporal trajectories, and provenance.
+- **Causal representations:** candidate causes, effects, mechanisms, and counterfactual assumptions.
+- **Internal-state regulation:** operational state variables that may influence system behavior without implying subjective experience.
+- **Execution:** tools, actions, observations, and outcome records.
+- **Language interface:** communication and linguistic transformation, potentially supported by LLMs but not assumed to be the central cognitive substrate.
 
-- **Cognitive kernel:** active inference, interpretation, abstraction, causal reasoning, decision-making, and epistemic revision.
-- **Memory:** persistent storage and retrieval of knowledge, experiences, and trajectories.
-- **Internal-state regulation:** state variables and homeostatic mechanisms. The Kairós project provides relevant prior research, but Prisma does not assume that its implementation must be copied unchanged.
-- **Execution:** tool invocation, action tracking, outcome observation, and validation.
-- **Language interface:** input/output translation and communication. Language generation is treated as an interface capability, not necessarily as the central cognitive process.
+These are proposed functional boundaries. Their best implementation and interactions remain open questions.
 
-These boundaries are conceptual and may evolve as implementation exposes better abstractions.
+## Research questions
 
-## Initial proof of concept
+The project is investigating questions such as:
 
-The first PoC is intentionally constrained:
+- What is the minimum useful representation for persistent, provenance-aware memory?
+- How can a system distinguish missing information, contradiction, uncertainty, and prediction error?
+- How can hypotheses be revised without erasing the evidence and history behind earlier conclusions?
+- What is required for causal reasoning beyond temporal sequence or correlation?
+- How can memory influence a decision without automatically determining it?
+- Which functions can operate without an LLM at the center, and what trade-offs follow?
 
-- Python-first and locally executable.
-- No required external LLM API.
-- Typed information ingestion with provenance.
-- Persistent identifiers and traceable records.
-- Separate representations for knowledge, causal relations, temporal events, and execution history.
-- Explicit handling of unknown information, contradictory evidence, and prediction errors.
-- Hypothesis revision that preserves prior evidence and decisions.
-- Small, reproducible tests for memory-informed decisions and causal claims.
+See [Research Questions](docs/RESEARCH_QUESTIONS.md) for the current list.
 
-The goal is to test useful mechanisms, not to build a universal reasoning engine.
+## Relationship to Kairós and the HDE paper
 
-## Research principles
+Prisma is a separate research line from [Kairós](https://github.com/kairos01-lab/kairos). Kairós contains an existing experimental codebase focused on auditable internal-state control for agents. Its implementation status and limitations should be evaluated on its own evidence; it does not prove that Prisma's proposed architecture works.
 
-- **Evidence before claims:** distinguish implemented behavior, measured results, hypotheses, and future plans.
-- **Provenance:** retain where information came from and how conclusions were derived.
-- **Reversibility of belief, not history:** hypotheses may change status; original observations should remain traceable.
-- **Causal discipline:** temporal order or correlation alone does not establish causation.
-- **Modularity:** subsystems should have explicit contracts and be independently testable.
-- **Functional scope:** architecture choices should serve the system's actual requirements, not be selected to confirm an external theory.
+The HDE paper discusses the possibility that efficiency pressures may encourage diversification among AI system architectures. Prisma is mentioned as a prospective research direction related to that broader question. **Prisma is not evidence for HDE, and HDE does not validate Prisma.**
 
-## Relationship to Kairós
+## Current status: what exists and what does not
 
-[Kairós](https://github.com/kairos01-lab/kairos) is a related research project concerned with auditable internal-state regulation and agent-control mechanisms. Prisma explores a broader cognitive architecture. The projects may exchange interfaces or research insights, but they are not the same system, and results from one should not be presented as validation of the other.
+**Available now:** a public architectural proposal, functional boundaries, research questions, a provisional development direction, and explicit limitations.
+
+**Not available yet:** a complete Prisma implementation, a validated cognitive kernel, an integrated system, or experimental evidence that the proposed architecture is more capable or efficient than alternatives.
+
+The [PoC-R document](docs/POC_R.md) describes a possible restricted first prototype. It is a planning document, not a claim that the prototype exists or a prerequisite for publishing this research direction. The architecture may change as investigation continues.
+
+## How progress should be evaluated
+
+Progress should come from narrow, reproducible tests—not broad claims about intelligence or consciousness. Candidate investigations include typed information ingestion, provenance-preserving memory, explicit handling of contradictory evidence, causal representation under stated assumptions, and evidence-based hypothesis revision.
+
+Future implementations and results should be documented separately from the conceptual proposal. Negative and inconclusive findings are part of the research record.
+
+## Invitation
+
+Researchers and developers interested in cognitive architectures, memory systems, causal inference, agent design, and efficient AI systems are invited to examine the proposal, challenge its assumptions, point to relevant prior work, and suggest falsifiable tests.
+
+Critical feedback is welcome. The objective is to discover whether this direction is useful and technically viable—not to defend it regardless of evidence.
+
+---
+
+*Prisma is an exploratory research project. Proposed capabilities are research goals, not demonstrated functionality.*
 
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
-- [PoC-R scope](docs/POC_R.md)
+- [Research questions](docs/RESEARCH_QUESTIONS.md)
+- [PoC-R: possible initial scope](docs/POC_R.md)
 - [Research boundaries and terminology](docs/RESEARCH_BOUNDARIES.md)
 - [Roadmap](docs/ROADMAP.md)
 
-## Contributions and research
-
-Critical review, alternative designs, reproducible experiments, and falsifiable proposals are welcome. Please distinguish conceptual suggestions from demonstrated implementation results.
-
 ## License
 
-No license has been selected for Prisma yet. Until a license is added, the repository should be treated as **all rights reserved** by default. Do not assume that Kairós's license automatically applies to this project.
+No license has been selected for Prisma yet. Until a license is added, the repository should be treated as all rights reserved by default. Do not assume that Kairós's license automatically applies to this project.
