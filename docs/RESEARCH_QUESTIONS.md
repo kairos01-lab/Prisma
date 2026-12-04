@@ -1,62 +1,62 @@
-# Prisma: Open Research Questions
+# Prisma: questões de pesquisa em aberto
 
-**Status:** exploratory questions, not established answers.
+**Estado:** perguntas exploratórias, não respostas estabelecidas.
 
-Prisma is being developed as an open research direction. The questions below identify uncertainties that should guide investigation rather than assumptions that the architecture has already resolved.
+O Prisma está sendo desenvolvido como uma linha de pesquisa em aberto. As perguntas abaixo identificam incertezas que devem orientar a investigação, e não pressupostos que a arquitetura já tenha resolvido.
 
-## 1. Representation and memory
+## 1. Representação e memória
 
-- What is the smallest useful typed representation for persistent knowledge and experience?
-- How can records retain provenance, context, and temporal scope without making retrieval prohibitively expensive?
-- How should the system represent uncertainty, ambiguity, and competing interpretations?
-- How can retrieved memories inform decisions without becoming automatic instructions?
+- Qual é a menor representação tipada útil para conhecimento e experiências persistentes?
+- Como os registros podem preservar proveniência, contexto e escopo temporal sem tornar a recuperação proibitivamente cara?
+- Como o sistema deve representar incerteza, ambiguidade e interpretações concorrentes?
+- Como memórias recuperadas podem informar decisões sem se transformarem em instruções automáticas?
 
-## 2. Causal reasoning
+## 2. Raciocínio causal
 
-- What representation is sufficient for distinguishing causal claims from correlations and temporal sequences?
-- How should necessary, sufficient, contributory, and probabilistic relations be represented?
-- Under what assumptions can the system evaluate counterfactual questions?
-- How can causal models be revised when observations conflict with their predictions?
+- Qual representação é suficiente para distinguir afirmações causais de correlações e sequências temporais?
+- Como relações necessárias, suficientes, contributivas e probabilísticas devem ser representadas?
+- Sob quais pressupostos o sistema pode avaliar questões contrafactuais?
+- Como modelos causais podem ser revisados quando observações entram em conflito com suas previsões?
 
-## 3. Epistemic revision
+## 3. Revisão epistêmica
 
-- How can the system distinguish missing information, contradiction, uncertainty, and prediction error?
-- How can hypotheses be revised while preserving the history of earlier evidence and conclusions?
-- How should confidence and scope change when new evidence applies only under particular conditions?
-- When should the system defer judgment rather than force a single answer?
+- Como o sistema pode distinguir informação ausente, contradição, incerteza e erro de predição?
+- Como hipóteses podem ser revisadas preservando o histórico de evidências e conclusões anteriores?
+- Como a confiança e o escopo devem mudar quando novas evidências se aplicam apenas sob condições específicas?
+- Quando o sistema deve suspender o julgamento em vez de forçar uma resposta única?
 
-## 4. Inference and decision
+## 4. Inferência e decisão
 
-- Which useful inference operations can be performed by deterministic or symbolic mechanisms?
-- Where are probabilistic methods necessary?
-- How can the system compare actions using context, memory, constraints, and expected consequences?
-- How can decision traces remain inspectable without becoming too costly or verbose?
+- Quais operações úteis de inferência podem ser realizadas por mecanismos determinísticos ou simbólicos?
+- Em quais situações métodos probabilísticos são necessários?
+- Como o sistema pode comparar ações usando contexto, memória, restrições e consequências esperadas?
+- Como os rastros de decisão podem permanecer inspecionáveis sem se tornarem excessivamente caros ou extensos?
 
-## 5. Internal regulation and execution
+## 5. Regulação interna e execução
 
-- Which internal operational variables improve stability or resource allocation?
-- How should regulation influence inference and action without hiding or distorting evidence?
-- How can action outcomes be fed back into memory and models while preserving a reliable event history?
+- Quais variáveis operacionais internas melhoram a estabilidade ou a alocação de recursos?
+- Como a regulação deve influenciar a inferência e a ação sem ocultar ou distorcer evidências?
+- Como os resultados das ações podem retornar à memória e aos modelos preservando um histórico confiável de eventos?
 
-## 6. Efficiency and language-model dependence
+## 6. Eficiência e dependência de modelos de linguagem
 
-- Which tasks genuinely require a large language model, and which can be handled by specialized components?
-- What are the total operational costs of alternative designs, including memory, retrieval, orchestration, latency, and maintenance?
-- Can modular designs reduce dependence on external inference services without sacrificing useful capability?
-- Under what workloads would such a trade-off be worthwhile?
+- Quais tarefas realmente exigem um grande modelo de linguagem, e quais podem ser executadas por componentes especializados?
+- Quais são os custos operacionais totais de projetos alternativos, incluindo memória, recuperação, orquestração, latência e manutenção?
+- Projetos modulares podem reduzir a dependência de serviços externos de inferência sem sacrificar capacidades úteis?
+- Em quais cargas de trabalho essa troca seria vantajosa?
 
-## 7. Falsifiability and evaluation
+## 7. Falseabilidade e avaliação
 
-Future work should define narrow tasks, baselines, metrics, and failure conditions before interpreting results. Potential comparisons include:
+Trabalhos futuros devem definir tarefas específicas, linhas de base, métricas e condições de falha antes de interpretar os resultados. Comparações possíveis incluem:
 
-- retrieval with and without provenance constraints;
-- hypothesis revision with and without historical preservation;
-- decisions with conflicting memories or changed constraints;
-- causal prediction against non-causal baselines;
-- cost and latency across equivalent workloads.
+- recuperação de informações com e sem restrições de proveniência;
+- revisão de hipóteses com e sem preservação histórica;
+- decisões diante de memórias conflitantes ou restrições alteradas;
+- previsões causais comparadas a linhas de base não causais;
+- custos e latência em cargas de trabalho equivalentes.
 
-A result on one task should not be generalized to the entire architecture. Negative and inconclusive results are also relevant and should be reported.
+Um resultado em uma tarefa não deve ser generalizado para toda a arquitetura. Resultados negativos e inconclusivos também são relevantes e devem ser relatados.
 
-## Invitation for feedback
+## Convite para contribuições
 
-We welcome pointers to prior work, critiques of the proposed distinctions, alternative representations, and suggestions for small tests that could falsify or improve the design.
+São bem-vindas indicações de trabalhos anteriores, críticas às distinções propostas, representações alternativas e sugestões de pequenos testes capazes de refutar ou aprimorar o projeto.
