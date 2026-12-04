@@ -79,6 +79,7 @@ Critical feedback is welcome. The objective is to discover whether this directio
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Research questions](docs/RESEARCH_QUESTIONS.md)
+- [Related work and research context](docs/RELATED_WORK.md)
 - [PoC-R: possible initial scope](docs/POC_R.md)
 - [Research boundaries and terminology](docs/RESEARCH_BOUNDARIES.md)
 - [Roadmap](docs/ROADMAP.md)
